@@ -18,6 +18,10 @@ interface SessionDetail {
   meta: { cwd: string | null; gitBranch: string | null; firstTimestamp: string; lastTimestamp: string }
 }
 
+function formatTimestamp(ts: string): string {
+  return ts ? new Date(ts).toLocaleString() : '—'
+}
+
 export default function SessionDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
   const { data } = useLiveSWR<SessionDetail>(`/api/sessions/${id}`)
@@ -44,7 +48,7 @@ export default function SessionDetailPage({ params }: { params: Promise<{ id: st
         <CardContent className="flex flex-col divide-y">
           {data.events.map((event, index) => (
             <div key={index} className="flex items-center justify-between py-2 text-sm">
-              <span className="text-muted-foreground">{new Date(event.timestamp).toLocaleString()}</span>
+              <span className="text-muted-foreground">{formatTimestamp(event.timestamp)}</span>
               <Badge variant="outline">{event.model}</Badge>
               <span>in: {event.tokens.inputTokens.toLocaleString()}</span>
               <span>out: {event.tokens.outputTokens.toLocaleString()}</span>

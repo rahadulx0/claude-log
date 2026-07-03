@@ -21,6 +21,10 @@ interface SessionSummary {
 
 type SortBy = 'lastTimestamp' | 'cost' | 'events'
 
+function formatTimestamp(ts: string): string {
+  return ts ? new Date(ts).toLocaleString() : '—'
+}
+
 export default function SessionsPage() {
   const [search, setSearch] = useState('')
   const [sortBy, setSortBy] = useState<SortBy>('lastTimestamp')
@@ -94,7 +98,7 @@ export default function SessionsPage() {
                 </TableCell>
                 <TableCell>{s.models.join(', ')}</TableCell>
                 <TableCell>{s.events.toLocaleString()}</TableCell>
-                <TableCell>{new Date(s.lastTimestamp).toLocaleString()}</TableCell>
+                <TableCell>{formatTimestamp(s.lastTimestamp)}</TableCell>
                 <TableCell>${s.cost.toFixed(2)}</TableCell>
               </TableRow>
             ))}
