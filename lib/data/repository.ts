@@ -61,7 +61,13 @@ export class Repository {
       this.unreadableCount++
     }
     this.rebuildAggregate()
-    await this.persist()
+    try {
+      await this.persist()
+    } catch {
+      // Persisting the cache to disk is a best-effort optimization for
+      // faster restarts; the in-memory aggregate above is already correct,
+      // so a write failure here must not crash the process or block listeners.
+    }
     for (const listener of this.listeners) listener()
   }
 
