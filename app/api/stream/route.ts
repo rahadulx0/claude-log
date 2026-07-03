@@ -13,10 +13,18 @@ export async function GET() {
   const stream = new ReadableStream({
     start(controller) {
       unsubscribe = repo.onUpdate(() => {
-        controller.enqueue(encoder.encode('data: update\n\n'))
+        try {
+          controller.enqueue(encoder.encode('data: update\n\n'))
+        } catch {
+          // Client already disconnected; nothing to do.
+        }
       })
       heartbeat = setInterval(() => {
-        controller.enqueue(encoder.encode(': heartbeat\n\n'))
+        try {
+          controller.enqueue(encoder.encode(': heartbeat\n\n'))
+        } catch {
+          // Client already disconnected; nothing to do.
+        }
       }, 30_000)
     },
     cancel() {
