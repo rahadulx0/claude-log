@@ -1,0 +1,41 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useTheme } from 'next-themes'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+
+const LINKS = [
+  { href: '/', label: 'Overview' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/sessions', label: 'Sessions' },
+  { href: '/models', label: 'Models' },
+]
+
+export function Nav() {
+  const pathname = usePathname()
+  const { theme, setTheme } = useTheme()
+
+  return (
+    <nav className="flex items-center justify-between border-b px-6 py-3">
+      <div className="flex items-center gap-6">
+        <span className="font-semibold">Claude Usage Dashboard</span>
+        <div className="flex gap-4">
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn('text-sm text-muted-foreground hover:text-foreground', pathname === link.href && 'text-foreground font-medium')}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+      <Button variant="outline" size="sm" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+        {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+      </Button>
+    </nav>
+  )
+}
