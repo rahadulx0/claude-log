@@ -17,6 +17,7 @@ export class Repository {
   private unreadableCount = 0
   private listeners = new Set<() => void>()
   private watcher: FSWatcher | null = null
+  private initialized = false
 
   constructor(claudeHome: string, cachePath: string) {
     this.claudeHome = claudeHome
@@ -45,6 +46,14 @@ export class Repository {
 
     this.entries = nextEntries
     this.rebuildAggregate()
+  }
+
+  async ensureInitialized(): Promise<void> {
+    if (this.initialized) return
+    await this.init()
+    await this.persist()
+    this.startWatching()
+    this.initialized = true
   }
 
   async persist(): Promise<void> {
