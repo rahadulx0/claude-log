@@ -13,10 +13,9 @@ describe('estimateCost', () => {
     expect(cost).toBeCloseTo(18, 5)
   })
 
-  it('falls back to a default rate for an unrecognized model', () => {
-    const known = estimateCost('claude-sonnet-5', { inputTokens: 1000, outputTokens: 0, cacheCreationInputTokens: 0, cacheReadInputTokens: 0 })
+  it('returns 0 for an unrecognized model instead of a fabricated rate', () => {
     const unknown = estimateCost('some-future-model-xyz', { inputTokens: 1000, outputTokens: 0, cacheCreationInputTokens: 0, cacheReadInputTokens: 0 })
-    expect(unknown).toBeCloseTo(known, 10)
+    expect(unknown).toBe(0)
   })
 
   it('returns 0 for all-zero usage', () => {

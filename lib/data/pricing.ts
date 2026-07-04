@@ -17,10 +17,9 @@ export const PRICING_TABLE: Record<string, ModelPricing> = {
   'claude-haiku-4-5-20251001': perMillion(1, 5, 1.25, 0.1),
 }
 
-const DEFAULT_MODEL = 'claude-sonnet-5'
-
 export function estimateCost(model: string, tokens: UsageTokens): number {
-  const rates = PRICING_TABLE[model] ?? PRICING_TABLE[DEFAULT_MODEL]
+  const rates = PRICING_TABLE[model]
+  if (!rates) return 0
   return (
     tokens.inputTokens * rates.input +
     tokens.outputTokens * rates.output +
