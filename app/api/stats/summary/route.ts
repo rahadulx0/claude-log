@@ -5,5 +5,5 @@ import { getSummary } from '@/lib/data/queries'
 export async function GET() {
   const repo = getRepository()
   await repo.ensureInitialized()
-  return NextResponse.json(getSummary(repo.getAggregate()))
+  return NextResponse.json({ ...getSummary(repo.getAggregate()), skippedFileCount: repo.getSkippedFileCount() })
 }
