@@ -102,7 +102,11 @@ export default function SessionsPage() {
                 <TableCell>{s.events.toLocaleString()}</TableCell>
                 <TableCell>{formatTimestamp(s.lastTimestamp)}</TableCell>
                 <TableCell>${s.cost.toFixed(2)}</TableCell>
-                <TableCell>{(s.contextUtilization * 100).toFixed(0)}%</TableCell>
+                <TableCell
+                  title="Estimated share of the model's context window used in this session's largest turn — can exceed 100% for very long sessions since this is an approximation."
+                >
+                  {s.contextUtilization > 1 ? '100%+' : `${(s.contextUtilization * 100).toFixed(0)}%`}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
