@@ -24,10 +24,10 @@ export function Nav() {
   }, [])
 
   return (
-    <nav className="flex items-center justify-between border-b px-6 py-3">
-      <div className="flex items-center gap-6">
+    <nav className="flex min-w-0 items-center justify-between gap-4 border-b px-6 py-3">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-1">
         <span className="font-semibold">Claude Usage Dashboard</span>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           {LINKS.map((link) => (
             <Link
               key={link.href}

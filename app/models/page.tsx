@@ -18,7 +18,7 @@ export default function ModelsPage() {
   const rows = [...(data ?? [])].sort((a, b) => b.cost - a.cost)
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-6">
       <Card>
         <CardHeader>
           <CardTitle>Estimated cost by model</CardTitle>
