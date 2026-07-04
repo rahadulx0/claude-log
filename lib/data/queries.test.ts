@@ -43,6 +43,8 @@ describe('queries', () => {
     const result = getSessions(agg, { project: 'proj-a', page: 1, pageSize: 10 })
     expect(result.total).toBe(1)
     expect(result.items[0].sessionId).toBe('sess-1')
+    expect(result.items[0].contextUtilization).toBeCloseTo(100 / 200_000, 10)
+    expect(result.items[0].contextWindowLimit).toBe(200_000)
   })
 
   it('getSessionDetail finds a parsed file by sessionId or returns null', () => {

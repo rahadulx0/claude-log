@@ -10,6 +10,7 @@ export interface SessionSummary extends Totals {
   lastTimestamp: string
   filePath: string
   models: string[]
+  peakContextTokens: number
 }
 
 export interface Aggregate {
@@ -48,6 +49,7 @@ export function buildAggregate(files: ParsedFile[]): Aggregate {
     skippedLines += file.skippedLines
     const modelsInSession = new Set<string>()
     let sessionTotals = emptyTotals()
+    let peakContextTokens = 0
 
     for (const event of file.events) {
       const delta = eventTotals(event)
@@ -58,6 +60,8 @@ export function buildAggregate(files: ParsedFile[]): Aggregate {
       addInto(byModel, event.model, delta)
       modelsInSession.add(event.model)
       sessionTotals = addTotals(sessionTotals, delta)
+      const contextTokens = event.tokens.inputTokens + event.tokens.cacheReadInputTokens + event.tokens.cacheCreationInputTokens
+      if (contextTokens > peakContextTokens) peakContextTokens = contextTokens
     }
 
     bySession[file.sessionId] = {
@@ -69,6 +73,7 @@ export function buildAggregate(files: ParsedFile[]): Aggregate {
       lastTimestamp: file.meta.lastTimestamp,
       filePath: file.meta.filePath,
       models: Array.from(modelsInSession),
+      peakContextTokens,
     }
   }
 

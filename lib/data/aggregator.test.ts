@@ -51,6 +51,8 @@ describe('buildAggregate', () => {
     expect(agg.byModel['claude-sonnet-5'].outputTokens).toBe(20)
     expect(agg.bySession['sess-1'].events).toBe(1)
     expect(agg.bySession['sess-2'].models).toEqual(['claude-sonnet-5'])
+    expect(agg.bySession['sess-1'].peakContextTokens).toBe(100)
+    expect(agg.bySession['sess-2'].peakContextTokens).toBe(200)
     expect(agg.totals.cost).toBeGreaterThan(0)
   })
 

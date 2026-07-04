@@ -1,6 +1,7 @@
 import type { Aggregate, SessionSummary } from './aggregator'
 import type { ParsedFile, Totals } from './types'
 import { emptyTotals } from './types'
+import { getContextWindowLimit } from './contextWindow'
 
 export function getSummary(agg: Aggregate) {
   const cacheReadTokens = agg.totals.cacheReadInputTokens
@@ -65,8 +66,14 @@ export interface SessionFilter {
   pageSize?: number
 }
 
-export function getSessions(agg: Aggregate, filter: SessionFilter = {}): { items: SessionSummary[]; total: number } {
-  let items = Object.values(agg.bySession)
+export function getSessions(
+  agg: Aggregate,
+  filter: SessionFilter = {},
+): { items: Array<SessionSummary & { contextWindowLimit: number; contextUtilization: number }>; total: number } {
+  let items = Object.values(agg.bySession).map((s) => {
+    const limit = getContextWindowLimit(s.models[0] ?? '')
+    return { ...s, contextWindowLimit: limit, contextUtilization: limit > 0 ? s.peakContextTokens / limit : 0 }
+  })
 
   if (filter.project) items = items.filter((s) => s.project === filter.project)
   if (filter.model) items = items.filter((s) => s.models.includes(filter.model!))

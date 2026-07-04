@@ -17,6 +17,7 @@ interface SessionSummary {
   events: number
   lastTimestamp: string
   models: string[]
+  contextUtilization: number
 }
 
 type SortBy = 'lastTimestamp' | 'cost' | 'events'
@@ -81,6 +82,7 @@ export default function SessionsPage() {
               <TableHead className="cursor-pointer" onClick={() => toggleSort('cost')}>
                 Estimated cost {sortBy === 'cost' ? (sortDir === 'asc' ? '↑' : '↓') : ''}
               </TableHead>
+              <TableHead>Context used</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -100,6 +102,7 @@ export default function SessionsPage() {
                 <TableCell>{s.events.toLocaleString()}</TableCell>
                 <TableCell>{formatTimestamp(s.lastTimestamp)}</TableCell>
                 <TableCell>${s.cost.toFixed(2)}</TableCell>
+                <TableCell>{(s.contextUtilization * 100).toFixed(0)}%</TableCell>
               </TableRow>
             ))}
           </TableBody>

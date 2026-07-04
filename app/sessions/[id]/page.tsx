@@ -28,6 +28,8 @@ export default function SessionDetailPage({ params }: { params: Promise<{ id: st
 
   if (!data) return <p className="text-muted-foreground">Loading…</p>
 
+  const peakContext = Math.max(0, ...data.events.map((e) => e.tokens.inputTokens + e.tokens.cacheReadInputTokens + e.tokens.cacheCreationInputTokens))
+
   return (
     <div className="flex flex-col gap-6">
       <Card>
@@ -37,6 +39,7 @@ export default function SessionDetailPage({ params }: { params: Promise<{ id: st
         <CardContent className="flex flex-wrap gap-2 text-sm text-muted-foreground">
           <Badge variant="outline">{data.project}</Badge>
           {data.meta.gitBranch && <Badge variant="outline">branch: {data.meta.gitBranch}</Badge>}
+          <Badge variant="outline">peak context: {peakContext.toLocaleString()} tokens</Badge>
           <span>{data.meta.cwd}</span>
         </CardContent>
       </Card>
